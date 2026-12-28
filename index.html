@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>리드온 온보딩</title>
+<meta name="claude:search" content="리드온에 입사한 경력 퍼포먼스 마케터를 위한 온보딩 허브. 왼쪽 메뉴로 8개 챕터를 오가며 클라이언트 KS오토플랜, 광고계정 구조, 매체별 세팅 규칙, 리드 연동, 정산, 2주 로드맵을 도식과 체크리스트로 확인한다. 사내 위키나 핸드북과 비슷한 형태다.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Sans+Mono:wght@400;700&display=swap">
+<style>
+/* 레이아웃: 어두운 고정 메뉴 + 한 화면에 한 챕터. 색은 의미로만 씀: 파랑=구조와 핵심, 주황=외부 요청 먼저, 회색=미정. */
+:root{--b-blue:#1d4ed8;--b-teal:#0f766e;--b-violet:#6d28d9;--b-indigo:#3730a3;--b-green:#15803d;--b-rose:#be123c;--b-cyan:#0e7490;--b-orange:#c2410c;--b-slate:#334155;--b-amber:#a16207;--b-red:#b91c1c;--red:#b91c1c;
+--blue:#1d4ed8;--teal:#0f766e;--violet:#6d28d9;--indigo:#3730a3;--green:#15803d;--rose:#be123c;--cyan:#0e7490;--orange:#c2410c;--slate:#334155;--amber:#a16207;
+--bg:#eef1f6;--surface:#fff;--tint:#e4e9f1;--ink:#0d1320;--muted:#434e60;--line:#c3ccd9;--side:#101a30;--side-ink:#e8edf7;--accent:var(--blue);--hb:var(--b-blue);--flag:var(--amber);
+--display:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;--mono:"Noto Sans Mono",ui-monospace,Menlo,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--blue:#8fb0ff;--teal:#4fd1c5;--violet:#b79bff;--indigo:#a5acff;--green:#6dd58c;--rose:#ff8fa8;--cyan:#5cc8e6;--orange:#ffa26b;--slate:#aab4c3;--amber:#f0c053;--red:#ff8a8a;--bg:#0c1017;--surface:#171c26;--tint:#222a37;--ink:#f1f4f9;--muted:#b3bccb;--line:#3a4454;--side:#080c14}}
+:root[data-theme="dark"]{color-scheme:dark;--blue:#8fb0ff;--teal:#4fd1c5;--violet:#b79bff;--indigo:#a5acff;--green:#6dd58c;--rose:#ff8fa8;--cyan:#5cc8e6;--orange:#ffa26b;--slate:#aab4c3;--amber:#f0c053;--red:#ff8a8a;--bg:#0c1017;--surface:#171c26;--tint:#222a37;--ink:#f1f4f9;--muted:#b3bccb;--line:#3a4454;--side:#080c14}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--display);font-size:16px;line-height:1.7;word-break:keep-all;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);font-weight:500}
+h1,h2,h3{text-wrap:balance;line-height:1.3;margin:0}
+code{font-family:var(--mono);font-size:.88em;background:var(--tint);border:1px solid var(--line);padding:1px 6px;border-radius:5px;word-break:break-all;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.shell{display:grid;grid-template-columns:248px minmax(0,1fr);min-height:100vh}
+.side{background:var(--side);color:var(--side-ink);padding:24px 14px;position:sticky;top:0;height:100vh;overflow:auto}
+.brand{font-weight:900;font-size:19px;letter-spacing:-.02em;padding:0 10px 2px;color:#fff}
+.brand small{display:block;font-weight:400;font-size:12.5px;color:#aeb9cf;letter-spacing:0;margin-top:2px}
+.nav{display:flex;flex-direction:column;gap:3px;margin-top:20px}
+.nav a{--n:var(--b-blue);display:flex;gap:10px;align-items:center;padding:8px 10px;border-radius:9px;color:var(--side-ink);text-decoration:none;font-weight:500;font-size:15px}
+.nav a i{font-style:normal;font-family:var(--mono);font-size:12px;font-weight:700;min-width:28px;text-align:center;padding:2px 0;border-radius:6px;background:rgba(255,255,255,.14);color:#dbe4f5}
+.nav a:hover{background:rgba(255,255,255,.09)}
+.nav a.on{background:var(--n);color:#fff;font-weight:700}
+.nav a.on i{background:rgba(255,255,255,.24)}
+.nav hr{border:0;border-top:1px solid rgba(255,255,255,.16);margin:8px 6px;width:auto}
+.ch{--soft:color-mix(in srgb,var(--accent) 13%,var(--surface))}
+main{padding:32px clamp(16px,4vw,48px) 64px;max-width:1000px}
+.js .ch{display:none}.js .ch.on{display:block}
+.ch+.ch{margin-top:72px}.js .ch+.ch{margin-top:0}
+.head{background:var(--hb);color:#fff;border-radius:16px;padding:24px 26px 22px}
+.eyebrow{font-family:var(--mono);font-size:12.5px;font-weight:700;color:rgba(255,255,255,.82);letter-spacing:.08em}
+.ch h1{font-size:32px;font-weight:900;letter-spacing:-.02em;margin:4px 0 10px;color:#fff}
+.lead{font-size:16.5px;color:rgba(255,255,255,.94);max-width:66ch;margin:0}
+.backup{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
+.backup a{font-size:13.5px;font-weight:700;border:1.5px solid var(--accent);background:var(--surface);border-radius:999px;padding:3px 13px;text-decoration:none}
+.ch h2{font-size:20px;font-weight:700;margin:38px 0 14px;padding-left:12px;border-left:6px solid var(--accent)}
+.fig{background:var(--surface);border:1.5px solid var(--line);border-top:5px solid var(--accent);border-radius:14px;padding:18px 20px 20px;margin:24px 0 0}
+.fig>b{display:block;font-size:17.5px;font-weight:700;margin-bottom:16px}
+.flow{display:flex;flex-wrap:wrap;gap:12px 34px;list-style:none;margin:0;padding:0}
+.flow li{flex:1 1 122px;position:relative;border:2px solid var(--line);border-radius:11px;padding:11px 13px;background:var(--surface)}
+.flow li b{display:block;font-size:15.5px;font-weight:700}.flow li span{font-size:13.5px;color:var(--muted)}
+.flow li+li::before{content:"\25B6";position:absolute;left:-25px;top:50%;transform:translateY(-50%);color:var(--accent);font-size:13px}
+.flow li.on,.node.on,.phase.on{border-color:var(--hb);background:var(--hb);color:#fff}
+.flow li.on span,.node.on span,.phase.on span,.phase.on em{color:rgba(255,255,255,.92)}
+.phase.on em{border-top-color:rgba(255,255,255,.4)}
+.flow li.req,.lanes .req{border-color:var(--flag);background:color-mix(in srgb,var(--flag) 20%,var(--surface));font-weight:700}
+.zones{display:flex;flex-wrap:wrap;gap:12px}
+.zone{background:var(--tint);border:1.5px dashed var(--line);border-radius:12px;padding:10px 14px 14px;min-width:0}
+.zone>span{display:block;font-size:13.5px;font-weight:700;color:var(--accent);margin-bottom:8px}
+.support{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.support div{flex:1 1 200px;border:2px dashed var(--line);border-radius:11px;padding:10px 13px;font-size:14px;color:var(--muted)}
+.support b{color:var(--ink);font-size:15px;margin-right:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(214px,1fr));gap:12px}
+.card{background:var(--surface);border:1.5px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:14px 16px}
+.card h3{font-size:16px;font-weight:700;margin-bottom:6px}.card p,.card ul{margin:0;font-size:14.5px;color:var(--muted)}.card ul{padding-left:18px}
+.card.on{border-color:var(--accent);background:var(--soft)}
+.card.on p{color:var(--ink)}
+.stat{font-size:25px;font-weight:900;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:var(--accent)}.stat+span{font-size:13.5px;color:var(--muted);display:block}
+.trees{display:grid;grid-template-columns:repeat(auto-fit,minmax(204px,1fr));gap:12px}
+.tree{background:var(--tint);border-radius:12px;padding:12px}
+.tree>b{display:block;text-align:center;margin-bottom:10px;font-size:16px}
+.node{background:var(--surface);border:2px solid var(--line);border-radius:11px;padding:9px 10px;text-align:center}
+.node b{display:block;font-size:15px;font-weight:700}.node span{font-size:13.5px;color:var(--muted)}
+.stem{width:2px;height:18px;background:var(--line);margin:0 auto}
+.teams{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;padding-top:18px;position:relative}
+.teams::before{content:"";position:absolute;top:0;left:12.5%;right:12.5%;height:2px;background:var(--line)}
+.teams .node{position:relative;padding:10px 4px}
+.teams .node::before{content:"";position:absolute;left:50%;top:-20px;width:2px;height:18px;background:var(--line)}
+.pair{grid-column:3/5;border:2px solid var(--hb);border-top:0;border-radius:0 0 11px 11px;text-align:center;font-size:13.5px;font-weight:500;color:var(--ink);background:var(--soft);padding:7px 8px 8px;margin-top:-4px}
+.photo{display:block;width:100%;height:auto;border-radius:12px;border:1.5px solid var(--line);background:#fff}
+.hero2{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:16px;align-items:center;margin-top:24px}
+.hero2 .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.photos{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.photos img{height:220px;object-fit:cover}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chips span{border:2px solid var(--line);border-radius:10px;padding:6px 12px;font-size:14px;background:var(--surface)}
+.chips span b{margin-right:6px}.chips i{font-style:normal}
+.set{display:grid;grid-template-columns:repeat(auto-fit,minmax(214px,1fr));gap:8px}
+.set div{display:flex;justify-content:space-between;align-items:center;gap:10px;border:2px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--surface);font-size:14.5px;font-weight:500}
+.set b{font-size:13px;font-weight:700;padding:3px 11px;border-radius:999px;background:var(--hb);color:#fff;white-space:nowrap}
+.set b.off{background:var(--b-slate)}.set b.crit{background:var(--b-red)}
+.url{display:flex;flex-wrap:wrap;font-family:var(--mono);font-size:15.5px;font-weight:700}
+.url span{display:flex;flex-direction:column;padding:10px 12px;border-bottom:5px solid var(--line);background:var(--tint)}
+.url small{font-family:var(--display);font-size:13px;font-weight:500;color:var(--muted);margin-top:4px}
+.url .k1{border-color:var(--hb);background:var(--soft)}.url .k2{border-color:var(--flag);background:color-mix(in srgb,var(--flag) 18%,var(--surface))}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.week span{border:2px solid var(--line);border-radius:10px;padding:10px 4px;text-align:center;font-weight:700;background:var(--tint);color:var(--muted);min-height:66px}
+.week span.on{background:var(--hb);border-color:var(--hb);color:#fff}
+.week small{display:block;font-size:12px;font-weight:500;margin-top:4px}
+.rows{display:grid;gap:14px}
+.rows>div>b{display:block;font-size:15.5px;margin-bottom:8px}
+details ol{list-style:none;counter-reset:s;padding-left:0;margin:8px 0}
+details ol>li{counter-increment:s;position:relative;padding:2px 0 14px 44px;margin:0;min-height:36px}
+details ol>li::before{content:counter(s);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;background:var(--hb);color:#fff;font-weight:700;font-size:14px;display:grid;place-items:center}
+details ol>li::after{content:"";position:absolute;left:14px;top:32px;bottom:2px;width:2px;background:var(--line)}
+details ol>li:last-child::after{display:none}
+.do{border-left-color:var(--b-green)}.dont{border-left-color:var(--b-red)}
+.do h3{color:var(--green)}.dont h3{color:var(--red)}
+@media (max-width:760px){.hero2{grid-template-columns:1fr}}
+.via{text-align:center;font-size:13.5px;font-weight:700;color:var(--accent);padding:3px 0}
+.scroll{overflow-x:auto}
+.lanes{display:grid;grid-template-columns:68px repeat(5,minmax(108px,1fr));gap:9px 22px;min-width:720px;align-items:center}
+.lanes b{font-size:15.5px}
+.lanes span{position:relative;border:2px solid var(--line);border-radius:10px;padding:9px 6px;text-align:center;font-size:14px;background:var(--surface)}
+.lanes span:not(.first)::before{content:"\25B6";position:absolute;left:-17px;top:50%;transform:translateY(-50%);color:var(--accent);font-size:10px;font-weight:400}
+.key{display:flex;gap:9px;align-items:center;font-size:14px;font-weight:500;margin-top:14px}
+.key i{width:18px;height:14px;border-radius:4px;border:2px solid var(--flag);background:color-mix(in srgb,var(--flag) 20%,var(--surface))}
+table{width:100%;border-collapse:collapse;font-size:15px;background:var(--surface)}
+th,td{text-align:left;padding:10px 13px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13.5px;font-weight:700;color:#fff;background:var(--hb)}
+.tbl{border:1.5px solid var(--line);border-radius:12px;overflow:auto}
+.tbl tr:last-child td{border-bottom:0}
+.tbl tr:nth-child(odd) td{background:color-mix(in srgb,var(--tint) 45%,var(--surface))}
+details{background:var(--surface);border:1.5px solid var(--line);border-radius:12px;margin-top:12px}
+summary{cursor:pointer;padding:12px 16px;font-weight:700;color:var(--accent)}
+details>div{padding:0 18px 14px;font-size:15px}
+details ol,details ul{margin:6px 0;padding-left:22px}details li{margin:5px 0}
+.must{list-style:none;margin:0;padding:14px 16px;display:grid;gap:8px;font-size:15px;background:var(--surface);border:1.5px solid var(--line);border-radius:12px}
+.must li{padding-left:20px;position:relative}.must li::before{content:"";position:absolute;left:0;top:.6em;width:9px;height:9px;border-radius:3px;background:var(--accent)}
+.check{list-style:none;margin:0;padding:0;background:var(--surface);border:1.5px solid var(--line);border-radius:12px}
+.check li+li{border-top:1px solid var(--line)}
+.check label{display:flex;gap:12px;padding:11px 14px;cursor:pointer;align-items:flex-start}
+.check input{width:19px;height:19px;margin-top:4px;accent-color:var(--hb);flex:none}
+.check input:checked+span{color:var(--muted);text-decoration:line-through}
+.count{font-family:var(--mono);font-size:13px;font-weight:700;color:#fff;background:var(--hb);border-radius:999px;padding:2px 10px;margin-left:10px;vertical-align:2px}
+.road{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.phase{border:2px solid var(--line);border-radius:11px;padding:11px 13px;background:var(--surface)}
+.phase b{display:block;font-size:17px;font-weight:900}.phase span{display:block;font-size:14px}
+.phase em{display:block;font-style:normal;font-size:13.5px;color:var(--muted);border-top:1.5px solid var(--line);margin-top:9px;padding-top:8px}
+.pill{display:inline-block;font-size:12.5px;border-radius:999px;padding:2px 11px;font-weight:700;white-space:nowrap;color:#fff}
+.p-later{background:var(--b-blue)}.p-hold{background:var(--b-amber)}.p-tbd{background:var(--b-slate)}
+pre{font-family:var(--mono);font-size:13.5px;background:var(--tint);border-radius:10px;padding:12px 14px;overflow:auto;margin:10px 0 0;line-height:1.6}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:48px;border-top:2px solid var(--line);padding-top:18px}
+.pager a{text-decoration:none;font-weight:700;padding:9px 16px;border:2px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink)}
+.pager a:hover{border-color:var(--accent)}
+.apply{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:18px}
+.btn{display:inline-block;background:var(--b-blue);color:#fff;font-weight:700;font-size:16px;padding:11px 22px;border-radius:10px;text-decoration:none}
+.btn:hover{background:var(--b-indigo)}.btn:not([href]){background:var(--b-slate);cursor:not-allowed}
+.apply span{font-size:14px;color:var(--muted)}
+.note{font-size:14.5px;color:var(--muted);margin:12px 2px 0}
+@media (max-width:760px){.shell{grid-template-columns:1fr}.side{position:sticky;height:auto;padding:10px 12px;z-index:5}.brand small{display:none}.nav{flex-direction:row;overflow-x:auto;margin-top:8px;gap:4px}.nav a{white-space:nowrap;padding:6px 10px}.nav hr{display:none}main{padding-top:20px}.ch h1{font-size:26px}.head{padding:18px}}
+</style>
+<div class="shell">
+<aside class="side">
+  <div class="brand">리드온 온보딩<small>경력 퍼포먼스 마케터용 · 2주 과정</small></div>
+  <nav class="nav" id="nav" aria-label="챕터">
+    <a href="#start"><i>··</i>시작하기</a>
+    <hr>
+    <a href="#leadon"><i>01</i>리드온 소개</a>
+    <a href="#client"><i>02</i>클라이언트 이해</a>
+    <a href="#accounts"><i>03</i>광고계정 구조</a>
+    <a href="#setup"><i>04</i>세팅법</a>
+    <a href="#billing"><i>05</i>예산과 정산</a>
+    <a href="#data"><i>06</i>데이터와 보고</a>
+    <a href="#tools"><i>07</i>툴과 자동화</a>
+    <a href="#roadmap"><i>08</i>2주 로드맵</a>
+    <hr>
+    <a href="#pending"><i>··</i>추후 채울 항목</a>
+  </nav>
+</aside>
+<main>
+
+<section class="ch" id="start">
+  <header class="head">
+  <div class="eyebrow">START</div>
+  <h1>2주 안에 담당 매체를 맡습니다</h1>
+  <p class="lead">매체 사용법은 이미 안다고 보고, 리드온과 클라이언트만의 방식만 담았습니다. 도식을 먼저 보고, 필요할 때 세부 절차를 펼치세요.</p>
+  </header>
+  <div class="fig"><b>2주 차에 실운영을 시작하고 30일에 회고합니다</b>
+    <div class="road">
+      <div class="phase"><b>1~2일</b><span>계정·권한 받기, 클라이언트와 계정 구조 파악</span><em>모든 매체 로그인, 브랜드별 매체와 랜딩 설명 가능</em></div>
+      <div class="phase"><b>3~5일</b><span>리드온 규칙 숙지, 테스트 세팅 1건</span><em>검수 체크리스트 통과</em></div>
+      <div class="phase on"><b>2주 차</b><span>담당 매체 인수, 실운영 시작</span><em>첫 실세팅 교차 검수, 주간보고 작성</em></div>
+      <div class="phase"><b>30일</b><span>독립 운영 확인, 회고 면담</span><em>막힌 부분을 이 자료에 반영</em></div>
+    </div>
+  </div>
+  <h2>읽는 순서</h2>
+  <div class="grid">
+    <div class="card"><h3>1~2일 차</h3><p><a href="#leadon">01 리드온 소개</a><br><a href="#client">02 클라이언트 이해</a><br><a href="#accounts">03 광고계정 구조</a></p></div>
+    <div class="card"><h3>3~5일 차</h3><p><a href="#setup">04 세팅법</a><br><a href="#data">06 데이터와 보고</a><br><a href="#tools">07 툴과 자동화</a></p></div>
+    <div class="card"><h3>2주 차</h3><p><a href="#billing">05 예산과 정산</a><br><a href="#roadmap">08 2주 로드맵의 체크리스트</a></p></div>
+  </div>
+  <p class="note">비밀번호는 이 자료에 적지 않습니다. 공용 계정 정보는 <a href="#accounts">03 광고계정 구조</a>에서 신청합니다. 원본 노션 문서는 각 챕터 상단의 백업 링크로 연결됩니다.</p>
+</section>
+
+<section class="ch" id="leadon">
+  <header class="head">
+  <div class="eyebrow">CHAPTER 01</div>
+  <h1>리드온 소개</h1>
+  <p class="lead">리드온은 KS오토플랜 통합마케팅본부 광고부가 분사한 광고대행사입니다. KS오토플랜, 카빗, KS오토트레이딩의 마케팅을 맡으며, 문의 DB 확보를 목표로 하는 퍼포먼스 마케팅이 핵심 업무입니다.</p>
+  </header>
+  <div class="fig"><b>리드온은 상담 신청(DB)까지, 계약은 클라이언트 영업이 만듭니다</b>
+    <div class="zones">
+      <div class="zone" style="flex:3 1 380px"><span>리드온이 책임지는 구간</span>
+        <ol class="flow"><li class="on"><b>리드온</b><span>광고 세팅·운영</span></li><li><b>광고 매체</b><span>네이버·메타·틱톡</span></li><li><b>상담 신청(DB)</b><span>양식·랜딩 제출</span></li></ol></div>
+      <div class="zone" style="flex:2 1 250px"><span>클라이언트 영업 구간</span>
+        <ol class="flow"><li><b>KS 영업</b><span>전화·메신저 상담</span></li><li><b>계약</b><span>성과는 계약 기준</span></li></ol></div>
+    </div>
+    <div class="support"><div><b>매체 대행사</b>이엔미디어, 한걸음컴퍼니</div><div><b>개발 조직</b>스크립트 설치, 허브 연동</div></div>
+  </div>
+  <div class="fig"><b>리드온은 대표이사 아래 네 팀으로 구성됩니다</b>
+    <div class="node" style="max-width:200px;margin:0 auto"><b>대표이사</b><span>김대훈</span></div>
+    <div class="stem"></div>
+    <div class="teams"><div class="node"><b>인사팀</b></div><div class="node"><b>회계팀</b></div><div class="node on"><b>마케팅팀</b></div><div class="node on"><b>디자인팀</b></div><div class="pair">마케터와 디자이너가 유기적으로 협력해 업무 진행</div></div>
+  </div>
+  <div class="fig"><b>업무는 담당 업계에 따라 신차와 중고차로 나뉩니다</b>
+    <div class="grid">
+      <div class="card on"><h3>신차</h3><p>KS오토플랜<br>마케터와 디자이너가 함께 담당</p></div>
+      <div class="card on"><h3>중고차</h3><p>카빗, KS오토트레이딩<br>마케터와 디자이너가 함께 담당</p></div>
+    </div>
+  </div>
+  <h2>하는 일</h2>
+  <div class="grid">
+    <div class="card"><h3>세팅과 운영</h3><p>매체 광고 세팅, 일 단위 운영과 최적화</p></div>
+    <div class="card"><h3>리드 수집과 연동</h3><p>양식 리드를 허브까지 전달되게 연결</p></div>
+    <div class="card"><h3>정산</h3><p>인보이스, 충전, 기안서 처리</p></div>
+    <div class="card"><h3>성과 보고</h3><p>DB 수와 단가에 더해 계약 성과까지 확인</p></div>
+  </div>
+</section>
+
+<section class="ch" id="client">
+  <header class="head">
+  <div class="eyebrow">CHAPTER 02</div>
+  <h1>클라이언트 이해: KS오토플랜</h1>
+  <p class="lead">2019년 1월 설립된 신차 장기렌트·리스 전문 기업입니다. 계약 이후 사후관리까지 책임진다는 점이 핵심 메시지입니다. KS오토플랜 회사소개서(2026) 기준입니다.</p>
+  </header>
+  <div class="hero2">
+    <img class="photo" src="img/showroom.jpg" alt="KS오토플랜 전시장 조감 이미지" width="815" height="555">
+    <div class="grid">
+      <div class="card"><div class="stat">약 400명</div><span>임직원 (2026년)</span></div>
+      <div class="card"><div class="stat">5곳</div><span>지점, 단독 전용층</span></div>
+      <div class="card"><div class="stat">15,000대+</div><span>누적 출고</span></div>
+      <div class="card"><div class="stat">513.65억</div><span>2025년 매출 (2024년 324억 원)</span></div>
+      <div class="card"><div class="stat">30여 곳</div><span>제휴 금융사·렌터카사</span></div>
+      <div class="card"><div class="stat">약 80곳</div><span>제휴 대리점</span></div>
+    </div>
+  </div>
+  <p class="note">공동대표 윤기웅·김민석 · 대표번호 1833-2802 · 공식 홈페이지 www.ks-rentcar.com</p>
+  <div class="fig"><b>리드온은 KS그룹 다섯 회사 중 세 곳의 마케팅을 맡습니다</b>
+    <img class="photo" src="img/ksgroup.jpg" alt="KS그룹 사업 구조: KS모빌리티, KS오토트레이딩, KS오토플랜, 카빗, 마케팅을 다루다" width="1100" height="592">
+    <div class="chips">
+      <span><b>KS오토플랜</b><i class="pill p-later">리드온 담당</i></span>
+      <span><b>카빗</b><i class="pill p-later">리드온 담당</i></span>
+      <span><b>KS오토트레이딩</b><i class="pill p-later">리드온 담당</i></span>
+      <span><b>KS모빌리티</b><i class="pill p-tbd">영상기획부 담당</i></span>
+    </div>
+  </div>
+  <div class="fig"><b>광고는 고객 여정의 첫 단계인 상담을 만듭니다</b>
+    <ol class="flow"><li class="on"><b>1. 상담</b><span>차량·이용 방식 제안</span></li><li><b>2. 심사·계약</b><span>금융·렌터사 비교</span></li><li><b>3. 차량 출고</b><span>등록·검수·용품</span></li><li><b>4. 사후관리</b><span>정비·사고·승계</span></li><li><b>5. 계약 종료</b><span>반납·인수·재계약</span></li></ol>
+    <p class="note">구매는 랜딩에서 바로 일어나지 않습니다. 영업부가 전화나 메신저로 상담한 뒤 계약이 이루어집니다.</p>
+  </div>
+  <div class="fig"><b>지점 5곳은 모두 송도의 단독 전용층입니다</b>
+    <div class="photos"><img class="photo" src="img/office-1.jpg" alt="KS오토플랜 지점 회의 공간" width="1074" height="627"><img class="photo" src="img/office-2.jpg" alt="KS오토플랜 지점 로비" width="852" height="627"></div>
+    <div class="chips"><span><b>본사</b>미추홀타워 15F</span><span><b>본점2</b>센트로드 B동 31F</span><span><b>압도 지점</b>애니오션빌딩 14F</span><span><b>코어 지점</b>스마트스퀘어 B동 20F</span><span><b>퍼스트 지점</b>스마트스퀘어 B동 19F</span></div>
+  </div>
+  <div class="fig"><b>계약 고객은 KS멤버스 앱 하나로 계약 이후를 관리합니다</b>
+    <img class="photo" src="img/members-screens.jpg" alt="KS멤버스 앱 화면 세 가지: 계약 정보 확인, 내 차 팔기, 승계 신청" width="1100" height="631">
+    <div class="chips"><span><b>계약 조회</b>계약 정보, 납입 일정, 만기일</span><span><b>내 차 팔기</b>간편 신청으로 판매</span><span><b>승계 신청</b>남은 계약을 넘기기</span></div>
+  </div>
+  <h2>광고 소재에 쓸 수 있는 강점</h2>
+  <div class="grid">
+    <div class="card"><h3>비교견적</h3><p>30여 개 금융사·렌터사 조건 비교</p></div>
+    <div class="card"><h3>높은 승인율</h3><p>풍부한 심사 경험과 금융 노하우</p></div>
+    <div class="card"><h3>빠른 출고</h3><p>금융사 선구매 차량 확보</p></div>
+    <div class="card"><h3>전국 제휴망</h3><p>약 80개 제휴 대리점</p></div>
+    <div class="card"><h3>자체 특장차량</h3><p>목적에 맞춘 맞춤 제작</p></div>
+  </div>
+</section>
+
+<section class="ch" id="accounts">
+  <header class="head">
+  <div class="eyebrow">CHAPTER 03</div>
+  <h1>광고계정 구조</h1>
+  <p class="lead">매체마다 상위 계정이 하나 있고, 담당자는 그 계정에서 초대나 권한 할당을 받아 들어갑니다. 기존 광고부 노션 문서 기준입니다.</p>
+  </header>
+  <div class="backup"><a href="https://app.notion.com/p/2b1c005b7f90801dbe6cf687b1d98c12">노션 백업: 네이버</a><a href="https://app.notion.com/p/2b7c005b7f9080f68268c29f43133c02">노션 백업: 메타</a><a href="https://app.notion.com/p/2b7c005b7f9080f8b823c5ed820e9e2c">노션 백업: 틱톡</a></div>
+  <div class="fig"><b>매체마다 상위 계정에서 권한을 받아 들어갑니다</b>
+    <div class="trees">
+      <div class="tree"><b>네이버 광고</b><div class="node"><b>KS오토플랜 총관리 계정</b><span>모든 광고 계정의 상위</span></div><div class="via">↓</div><div class="node"><b>광고 계정</b><span>비즈채널·캠페인 운영</span></div><div class="via">↓</div><div class="node on"><b>담당자 계정</b><span>멤버 초대 후 메일로 수락</span></div></div>
+      <div class="tree"><b>메타</b><div class="node"><b>비즈니스 포트폴리오</b><span>대표 계정이 관리</span></div><div class="via">↓</div><div class="node"><b>브랜드별 페이지</b><span>새 브랜드마다 생성</span></div><div class="via">↓</div><div class="node on"><b>담당자 계정</b><span>사람 할당, 모든 권한</span></div></div>
+      <div class="tree"><b>틱톡</b><div class="node on"><b>채널 계정</b><span>회사 메일로 직접 생성</span></div><div class="via">↓ QR로 연동</div><div class="node"><b>광고 계정</b><span>한걸음컴퍼니가 생성</span></div></div>
+    </div>
+    <p class="note">색이 채워진 칸이 입사자가 직접 받거나 만드는 계정입니다.</p>
+  </div>
+  <div class="fig" id="account-info"><b>공용 계정 정보는 서약한 뒤 24시간 동안만 열립니다</b>
+    <ol class="flow"><li><b>1. 신청·서약</b><span>업무용 구글 계정으로 로그인</span></li><li><b>2. 승인</b><span>등록된 계정은 자동, 그 외 관리자 확인</span></li><li class="on"><b>3. 파일 열람</b><span>메일로 링크, 암호는 담당자에게</span></li><li><b>4. 자동 회수</b><span>24시간 뒤 권한 종료</span></li></ol>
+    <div class="apply"><a class="btn" id="apply-btn" target="_blank" rel="noopener" aria-disabled="true">신청 폼 준비 중</a><span>신청 계정과 시각이 기록됩니다. 받은 정보는 다른 사람에게 전달하지 않습니다.</span></div>
+  </div>
+  <h2>그 밖의 계정</h2>
+  <div class="tbl"><table>
+    <tr><th>매체·툴</th><th>접근 방법</th><th>외부 창구</th></tr>
+    <tr><td>구글</td><td>권한 초대, 인증 앱 계정 내보내기로 이중 인증 공유</td><td></td></tr>
+    <tr><td>재피어</td><td>마케팅 공용 계정 로그인 (구글 로그인 아님)</td><td></td></tr>
+    <tr><td>GTM</td><td>공용 계정 아래 사이트별 컨테이너</td><td></td></tr>
+    <tr><td>스마트로그</td><td>사이트별 계정, 외부 업체는 업체 사업자로 별도 가입</td><td>스마트로그</td></tr>
+    <tr><td>네이버 업종 서류</td><td>중고차 업종 반려 시 등록증 전달</td><td>이엔미디어</td></tr>
+  </table></div>
+  <h2>알아둘 점</h2>
+  <div class="grid">
+    <div class="card"><h3>메타는 역할이 사람별로 나뉨</h3><p>페이지·캠페인, 리드 연동과 자동규칙 알림, 인보이스가 각각 다른 담당자 계정에 묶여 있습니다.</p></div>
+    <div class="card"><h3>틱톡은 계정이 두 종류</h3><p>직접 만드는 채널 계정과 대행사에 요청하는 광고 계정은 다릅니다. 요청 시 광고계정명과 사이트 URL을 함께 전달합니다.</p></div>
+    <div class="card"><h3>메타 리드 권한 오류</h3><p>테스트 도구에 느낌표가 뜨면 비즈니스 포트폴리오 설정 &gt; 통합 &gt; 잠재 고객 액세스에서 권한을 맞춤 설정합니다.</p></div>
+    <div class="card"><h3>새 브랜드에 만드는 것</h3><p>메타 페이지, 인스타 비즈니스 계정, 틱톡 채널, 네이버 비즈채널, GTM 컨테이너, DB 수집 시트</p></div>
+  </div>
+</section>
+
+<section class="ch" id="setup">
+  <header class="head">
+  <div class="eyebrow">CHAPTER 04</div>
+  <h1>세팅법</h1>
+  <p class="lead">매체 기본 조작은 생략하고, 리드온에서 지키는 규칙과 자주 틀리는 지점만 정리했습니다. 첫 실세팅은 검수 체크리스트로 교차 확인을 받습니다.</p>
+  </header>
+  <div class="backup"><a href="https://app.notion.com/p/2b1c005b7f90801dbe6cf687b1d98c12">노션 백업: 네이버</a><a href="https://app.notion.com/p/2b7c005b7f9080f68268c29f43133c02">노션 백업: 메타</a><a href="https://app.notion.com/p/2b7c005b7f9080f8b823c5ed820e9e2c">노션 백업: 틱톡</a></div>
+  <div class="fig"><b>색칠된 단계는 개발 조직이나 대행사 요청이 먼저입니다</b>
+    <div class="scroll"><div class="lanes">
+      <b>네이버</b><span class="first">비즈채널</span><span>프로필·브랜드</span><span class="req">전환 추적</span><span>잠재고객</span><span>캠페인</span>
+      <b>메타</b><span class="first">페이지</span><span>인스턴트 양식</span><span>인스타 계정</span><span>캠페인</span><span class="req">재피어 연동</span>
+      <b>틱톡</b><span class="first req">채널·광고 계정</span><span class="req">스크립트 설치</span><span>인스턴트 폼</span><span class="req">재피어 연동</span><span>캠페인</span>
+    </div></div>
+    <div class="key"><i></i>회신을 기다려야 하므로 가장 먼저 요청해 둡니다</div>
+  </div>
+  <h2>공통 규칙</h2>
+  <div class="grid">
+    <div class="card"><h3>캠페인명</h3><p><code>사이트명_날짜</code><br>그룹명은 캠페인명과 비슷하게</p></div>
+    <div class="card"><h3>소재명</h3><p>메타 <code>배너1_날짜</code><br>네이버는 MDC 뒷부분과 맞춤</p></div>
+    <div class="card"><h3>랜딩 URL</h3><p>매체 <code>MD</code>, 소재 <code>MDC</code>를 붙임<br><code>?MD=gfa&amp;MDC=m_260609_2</code></p></div>
+    <div class="card"><h3>프로필 링크</h3><p>vo.la 단축 URL로 등록<br><code>?MD=instagram&amp;MDC=profileLink</code></p></div>
+    <div class="card"><h3>시작일</h3><p>라이브 일자로 지정. 미정이면 오늘로 두고 캠페인 OFF</p></div>
+    <div class="card"><h3>개인정보처리방침</h3><p>KS 브랜드는 KS 방침 URL 사용</p></div>
+  </div>
+  <div class="fig"><b>랜딩 URL은 MD로 매체를, MDC로 소재를 구분합니다</b>
+    <div class="url"><span>https://사이트주소/<small>랜딩 페이지</small></span><span class="k1">?MD=gfa<small>MD = 매체</small></span><span class="k2">&amp;MDC=m_260609_2<small>MDC = 소재·위치</small></span></div>
+  </div>
+  <h2>네이버 디스플레이</h2>
+  <div class="set">
+    <div>입찰 전략<b>자동 · 전환수 최대화</b></div><div>입찰가 한도<b>해제로 시작</b></div><div>데모그래픽<b>나이만</b></div><div>디바이스<b>전체</b></div>
+    <div>퍼포먼스 네트워크<b class="off">OFF 권장</b></div><div>타겟 확장<b>ON</b></div><div>소재 노출<b>성과 가중</b></div><div>소재 유형<b>네이티브 이미지</b></div>
+  </div>
+  <p class="note">넓게 시작해 데이터를 보며 좁힙니다. 과소진되면 입찰가 한도를 겁니다.</p>
+  <details><summary>세부 절차 펼치기</summary><div><ol>
+    <li>비즈채널 추가. 중고차 업종은 자동차관리사업등록증 요구로 반려되므로 이엔미디어에 서류를 전달하고 도움을 요청합니다.</li>
+    <li>구성요소 관리에서 프로필(로고, 상호명, 사이트)과 브랜드(업체명 키워드) 등록.</li>
+    <li>전환 추적 신청(비즈채널 URL, 30일, 직접 설치). 설치 메일이 오면 개발 쪽에 전달해 설치하고 검수를 받습니다.</li>
+    <li>잠재고객 관리에서 웹사이트 타겟 등록(타겟: 신청 완료, 기간 30일).</li>
+    <li>캠페인 생성. 목표는 웹사이트 전환, 인지도 및 트래픽 중 선택.</li>
+  </ol></div></details>
+  <h2>메타 (잠재 고객 캠페인)</h2>
+  <div class="set">
+    <div>시각적 보정<b class="crit">반드시 OFF</b></div><div>AI 생성 소재<b class="crit">검토 필수</b></div><div>지면별 잘림<b>미디어 맞춤 설정 확인</b></div><div>예산<b>캠페인 단위</b></div>
+    <div>최소 연령<b>20세</b></div><div>위치<b>대한민국</b></div><div>언어<b>한국어</b></div><div>요일 운영<b>자동규칙 예약</b></div>
+  </div>
+  <div class="fig"><b>월~토 운영이면 토요일 밤에 끄고 월요일 0시에 켭니다</b>
+    <div class="week"><span class="on">월<small>0시 ON</small></span><span class="on">화</span><span class="on">수</span><span class="on">목</span><span class="on">금</span><span class="on">토<small>23시 OFF</small></span><span>일<small>꺼짐</small></span></div>
+  </div>
+  <details><summary>세부 절차 펼치기</summary><div><ol>
+    <li>비즈니스 설정에서 브랜드 페이지를 만들고 담당자에게 권한 할당. 프로필과 커버 이미지 변경.</li>
+    <li>인스턴트 양식 생성. 언어 한국어, 인사말 없음, 단답형 질문 "상담 희망 차종 문의", 연락처는 전화번호.</li>
+    <li>인스타그램 계정을 만들고 비즈니스 채널로 전환.</li>
+    <li>캠페인 생성. 구매 유형 경매, 목표 잠재 고객, 전환 위치 인스턴트 양식. 예산은 보통 캠페인 단위, 세트가 많거나 테스트 그룹을 둘 때는 세트 예산.</li>
+    <li>DB 수집용 시트를 만들고 재피어로 연동(06 챕터).</li>
+  </ol>
+  <p><b>자동규칙:</b> 규칙명 <code>업체명_ON</code>, <code>업체명_OFF</code>. 조건은 노출이 큰 값보다 작음(항상 참), 기간 최근 2일. OFF는 끄려는 전날 오후 11시대, ON은 켜지는 당일 0시.</p></div></details>
+  <h2>틱톡 (리드 생성 캠페인)</h2>
+  <div class="set">
+    <div>게재 위치<b>틱톡만</b></div><div>시청자 댓글<b class="off">제외</b></div><div>최적화 위치<b>웹사이트+양식</b></div><div>입찰 전략<b>최대 결과</b></div>
+    <div>최소 연령<b>25세 이상</b></div><div>전환 이벤트<b>구독</b></div><div>폼 콜 투 액션<b class="off">OFF 권장</b></div><div>자동 향상<b>화질만 ON</b></div>
+  </div>
+  <p class="note">소재가 가장 중요합니다. 가까이 있는 느낌의 B급 영상을 여러 개 만들되 혜택은 분명히 합니다.</p>
+  <details><summary>세부 절차 펼치기</summary><div><ol>
+    <li>회사 메일로 채널을 만들고 휴대폰에서 프로필 세팅.</li>
+    <li>한걸음컴퍼니에 광고 계정 생성과 채널 연동 QR 요청. 함께 오는 스크립트는 보관.</li>
+    <li>개발 쪽에 스크립트 설치 요청(기본 페이지뷰, 전환은 서비스신청 또는 구독). 테스트 이벤트에 사이트 URL을 넣어 확인.</li>
+    <li>인스턴트 폼 생성 후 재피어 연동(06 챕터).</li>
+    <li>영상을 채널에 먼저 올린 뒤 리드 생성 목표로 캠페인 생성.</li>
+  </ol><ul>
+    <li>폼 언어가 이미 한국어여도 다른 언어를 골랐다가 다시 선택합니다(오류 방지).</li>
+    <li>이름과 연락처만 받을 때는 '개인정보' 유형으로 선택합니다. 자동 입력되어 수집률이 높습니다.</li>
+    <li>폼 설정에서 '더 큰 볼륨'을 확인합니다. 자동 향상 기능은 동영상 화질만 켭니다.</li>
+    <li>예산이 충분하면 타겟 CPA 없이 라이브하는 편이 유리합니다.</li>
+    <li>스파크 애즈는 브랜딩에는 도움이 되지만 DB 수집 목적에 맞는지는 검증되지 않았습니다.</li>
+  </ul></div></details>
+  <h2>댓글 제한 단어 (메타·틱톡 공통)</h2>
+  <div class="grid">
+    <div class="card"><h3>부정 표현</h3><p>사기, 허위, 거짓말 등</p></div>
+    <div class="card"><h3>연락처 유도</h3><p>010, 전화, 문자, 카톡, 연락</p></div>
+    <div class="card"><h3>어미와 감탄사</h3><p>니다, 세요, ㅋㅋ, 대박, wow 등</p></div>
+    <div class="card"><h3>금융 민감어</h3><p>대출, 할부, 신용, 불량, 저신</p></div>
+  </div>
+  <p class="note">전체 목록은 노션 백업의 메타·틱톡 페이지에 있습니다.</p>
+  <h2>검수 체크리스트<span class="count" data-count="qa"></span></h2>
+  <ul class="check" data-key="qa">
+    <li><label><input type="checkbox" id="qa-1"><span>캠페인·그룹·소재명이 네이밍 규칙과 맞는가</span></label></li>
+    <li><label><input type="checkbox" id="qa-2"><span>랜딩 URL에 MD, MDC가 붙어 있고 미리보기에서 정상적으로 열리는가</span></label></li>
+    <li><label><input type="checkbox" id="qa-3"><span>예산 단위(캠페인 또는 그룹)와 금액이 편성안과 같은가</span></label></li>
+    <li><label><input type="checkbox" id="qa-4"><span>시작일과 운영 일정이 맞는가. 라이브 전이면 OFF 상태인가</span></label></li>
+    <li><label><input type="checkbox" id="qa-5"><span>타겟의 위치, 연령, 언어가 기준과 맞는가</span></label></li>
+    <li><label><input type="checkbox" id="qa-6"><span>메타: 시각적 보정 OFF, 지면별 잘림 확인을 마쳤는가</span></label></li>
+    <li><label><input type="checkbox" id="qa-7"><span>틱톡: 게재 위치가 틱톡만인가, 댓글 제외인가</span></label></li>
+    <li><label><input type="checkbox" id="qa-8"><span>댓글 제한 단어를 등록했는가</span></label></li>
+    <li><label><input type="checkbox" id="qa-9"><span>테스트 리드가 재피어 테이블과 허브에 모두 찍혔고, 테스트 데이터를 지웠는가</span></label></li>
+    <li><label><input type="checkbox" id="qa-10"><span>전환 스크립트 이벤트가 수집되는가</span></label></li>
+  </ul>
+</section>
+
+<section class="ch" id="billing">
+  <header class="head">
+  <div class="eyebrow">CHAPTER 05</div>
+  <h1>예산과 정산</h1>
+  <p class="lead">정산 방식은 매체마다 다릅니다. 메타는 후불 인보이스, 틱톡은 선불 충전이며, 둘 다 기안서를 거칩니다.</p>
+  </header>
+  <div class="backup"><a href="https://app.notion.com/p/2b7c005b7f9080f68268c29f43133c02">노션 백업: 메타 인보이스</a><a href="https://app.notion.com/p/2bdc005b7f9080a79ab2ea63d9eda5c7">노션 백업: 스마트로그</a></div>
+  <div class="fig"><b>매체마다 돈이 나가는 순서가 다릅니다</b>
+    <div class="rows">
+      <div><b>메타 · 월 인보이스(후불)</b><ol class="flow"><li><b>인보이스 내려받기</b><span>해당 월 파일</span></li><li class="req"><b>세 가지 확인</b><span>번호, 총 금액, 계좌번호</span></li><li><b>기안서 작성</b><span>복제 후 인보이스 번호 수정</span></li><li class="on"><b>파일 첨부·상신</b><span>인보이스 첨부</span></li></ol></div>
+      <div><b>틱톡 · 선불 충전</b><ol class="flow"><li><b>30일치 산정</b><span>한 번에 입금하는 방식</span></li><li><b>결제 요청 취합</b><span>모아서 한 명이 올림</span></li><li class="on"><b>입금·충전</b><span>주기를 놓치면 광고 중단</span></li></ol></div>
+      <div><b>스마트로그 · 요금제 결제</b><ol class="flow"><li><b>서비스 신청</b><span>보통 10만 PV, 파트너 ID 기재</span></li><li><b>결제 기안서</b><span>작성 후 전달</span></li><li><b>입금</b><span>KS에서 진행</span></li><li class="on"><b>세금계산서 발행</b><span>결제 내역에서, 수신 메일 2개</span></li></ol></div>
+    </div>
+    <div class="key"><i></i>매번 값이 달라 실수가 잦은 단계</div>
+  </div>
+  <h2>알아둘 점</h2>
+  <div class="grid">
+    <div class="card"><h3>크레딧 라인 = 잔액</h3><p>메타의 크레딧 라인은 남은 한도를 뜻합니다.</p></div>
+    <div class="card"><h3>메타는 결제 내역 미기재</h3><p>세금계산서가 나오지 않아 광고비 결제 내역에 적지 않습니다.</p></div>
+    <div class="card"><h3>기록 단위</h3><p>월간 광고비는 브랜드와 광고채널 단위로 기록합니다.</p></div>
+  </div>
+</section>
+
+<section class="ch" id="data">
+  <header class="head">
+  <div class="eyebrow">CHAPTER 06</div>
+  <h1>데이터와 보고</h1>
+  <p class="lead">메타와 틱톡의 양식 리드는 재피어를 거쳐 허브(어드민)로 들어갑니다. 이 연동이 끊기면 DB가 영업에 전달되지 않으므로, 새 캠페인마다 테스트 리드로 끝까지 확인합니다.</p>
+  </header>
+  <div class="fig"><b>양식 리드는 재피어를 거쳐 허브에 찍혀야 영업에 닿습니다</b>
+    <ol class="flow"><li><b>인스턴트 양식</b><span>메타·틱톡 리드 제출</span></li><li><b>재피어 Zap</b><span>New Lead 트리거, 테이블에 기록</span></li><li><b>웹훅</b><span>POST · JSON</span></li><li class="on"><b>허브(어드민)</b><span>매체별로 DB 연결</span></li><li><b>KS 영업</b><span>전화·메신저 상담</span></li></ol>
+  </div>
+  <h2>전송 필드</h2>
+  <div class="tbl"><table>
+    <tr><th>필드</th><th>내용</th><th>메타</th><th>틱톡</th></tr>
+    <tr><td><code>time</code></td><td>리드 생성 시각</td><td>Created Time</td><td>Create Time 뒤에 <code> UTC</code> 직접 입력</td></tr>
+    <tr><td><code>user_name</code></td><td>이름</td><td>비움</td><td>비움</td></tr>
+    <tr><td><code>user_phone</code></td><td>연락처</td><td>전화번호</td><td>Phone Number</td></tr>
+    <tr><td><code>car_name</code></td><td>상담 희망 차종</td><td>차종 질문 답변</td><td>차종 질문 답변</td></tr>
+    <tr><td><code>car_memo</code></td><td>메모</td><td>비움</td><td>비움</td></tr>
+    <tr><td><code>source</code></td><td>매체</td><td>Platform</td><td><code>tiktok</code> 고정값</td></tr>
+    <tr><td><code>term</code></td><td>광고명</td><td>Ad Name</td><td>Ad Name</td></tr>
+  </table></div>
+  <p class="note">재피어 테이블에서는 연락처 열 이름이 <code>phone</code>이고, 웹훅에서는 <code>user_phone</code>입니다. 웹훅 URL은 개발 쪽에서 받으며 사이트 도메인 뒤에 <code>/api/lead/meta</code> 또는 <code>/api/lead/tiktok</code> 형식입니다.</p>
+  <details><summary>리드 연동 절차 8단계 펼치기</summary><div><ol>
+    <li>DB를 받을 구글 시트를 만들고, 소유자를 공용 계정으로 이전한 뒤 승인을 요청합니다.</li>
+    <li>재피어에 공용 계정으로 로그인해 테이블을 만듭니다. 이름은 매체명과 캠페인명에 맞춥니다.</li>
+    <li>Zap 트리거 설정. 메타는 Facebook Lead Ads의 New Lead에서 페이지와 양식 선택. 틱톡은 TikTok Lead Generation의 New Lead에서 계정, 리드 소스(인스턴트 폼), 폼 ID 선택.</li>
+    <li>재피어 테이블의 Create Record 단계에서 날짜, 연락처, 차량, 매체, 광고명을 연결합니다.</li>
+    <li>웹훅(POST, Payload Type은 JSON) 단계를 추가합니다.</li>
+    <li>Publish 후 Test run으로 전체를 테스트합니다.</li>
+    <li>개발 쪽에 허브에서 해당 DB를 어느 매체로 연결할지 요청합니다. 매체가 없으면 추가를 요청합니다.</li>
+    <li>테스트 리드가 재피어 테이블과 허브에 모두 찍히는지 확인하고 테스트 데이터를 지웁니다.</li>
+  </ol>
+  <p><b>테스트 방법:</b> 메타는 리드 광고 테스트 도구에서 테스트 리드 생성, 틱톡은 광고관리자의 인스턴트 폼 미리보기에서 직접 제출.</p></div></details>
+  <h2>성과 집계 기준</h2>
+  <div class="grid">
+    <div class="card"><h3>매출은 계약마진</h3><p>차량가격이 아니라 계약마진 기준으로 봅니다.</p></div>
+    <div class="card"><h3>유입 매체로 연결</h3><p>유입 문의와 매출은 유입 매체를 기준으로 잇습니다.</p></div>
+    <div class="card"><h3>중복 판단</h3><p>CRM 중복 여부와 IP 중복. 제외 전과 후를 함께 봅니다.</p></div>
+    <div class="card"><h3>원본은 그대로</h3><p>중복이나 오기입이 있어도 임의로 고치거나 지우지 않습니다.</p></div>
+  </div>
+</section>
+
+<section class="ch" id="tools">
+  <header class="head">
+  <div class="eyebrow">CHAPTER 07</div>
+  <h1>툴과 자동화</h1>
+  <p class="lead">광고 매체 외에 매일 쓰는 툴은 재피어, 허브, Saleshub, GTM, 스마트로그입니다.</p>
+  </header>
+  <div class="backup"><a href="https://app.notion.com/p/2bdc005b7f9080a79ab2ea63d9eda5c7">노션 백업: 스마트로그</a></div>
+  <div class="fig"><b>툴은 유입에서 매출까지 한 줄로 이어집니다</b>
+    <ol class="flow"><li><b>vo.la</b><span>프로필 링크 단축 URL</span></li><li><b>GTM · 스마트로그</b><span>스크립트 관리, 유입 분석</span></li><li><b>재피어</b><span>양식 리드 전달, 공용 계정</span></li><li class="on"><b>허브(어드민)</b><span>리드 관리, 매체 연결은 개발 요청</span></li><li><b>Saleshub</b><span>CRM, CSV·엑셀 내보내기만 가능</span></li></ol>
+  </div>
+  <div class="fig"><b>스마트로그는 GTM 태그로 설치합니다</b>
+    <ol class="flow"><li><b>GTM 컨테이너</b><span>공용 계정에서 생성</span></li><li><b>GTM 스크립트</b><span>사이트 어드민 HTML에 삽입</span></li><li><b>스마트로그 스크립트</b><span>환경 &gt; 스크립트 설정에서 복사</span></li><li class="on"><b>맞춤 HTML 태그</b><span>All Pages, 제출 후 게시</span></li></ol>
+    <p class="note">외부 업체 사이트는 업체 사업자 정보로 스마트로그에 새로 가입합니다.</p>
+  </div>
+  <h2>계정 보안 규칙 (제안)</h2>
+  <div class="grid">
+    <div class="card do"><h3>이렇게 합니다</h3><ul><li>공용 계정 정보는 <a href="#accounts">03 챕터의 신청 절차</a>로만 받기</li><li>공용 계정은 2단계 인증 사용</li><li>매체 권한은 개인 계정 초대로 부여</li><li>담당자가 바뀌면 비밀번호 변경, 권한 즉시 회수</li></ul></div>
+    <div class="card dont"><h3>하지 않습니다</h3><ul><li>암호 없는 문서, 메신저, 공개 링크 페이지에 비밀번호 기재</li><li>기존 노션의 평문 비밀번호를 그대로 두기</li></ul></div>
+  </div>
+</section>
+
+<section class="ch" id="roadmap">
+  <header class="head">
+  <div class="eyebrow">CHAPTER 08</div>
+  <h1>2주 로드맵</h1>
+  <p class="lead">2주 안에 담당 매체를 인수해 운영을 시작하고, 30일 차에 회고 면담을 한 번 합니다.</p>
+  </header>
+  <div class="fig"><b>단계마다 통과 기준이 있습니다</b>
+    <div class="road">
+      <div class="phase"><b>1~2일</b><span>계정·권한 받기(아래 체크리스트), 01~03 읽기, 브랜드별 계정 둘러보기</span><em>모든 매체와 툴 로그인, 브랜드별 매체·랜딩·담당 설명 가능</em></div>
+      <div class="phase"><b>3~5일</b><span>04·06 읽기, 테스트 세팅 1건</span><em>리드 연동까지 검수 체크리스트 통과</em></div>
+      <div class="phase on"><b>2주 차</b><span>인수인계, 첫 실세팅, 주간보고</span><em>교차 검수 완료, 주간보고 직접 작성</em></div>
+      <div class="phase"><b>30일</b><span>회고 면담</span><em>막혔던 부분을 이 자료에 반영</em></div>
+    </div>
+  </div>
+  <h2>1~2일 차 계정·권한 체크리스트<span class="count" data-count="day1"></span></h2>
+  <ul class="check" data-key="day1">
+    <li><label><input type="checkbox" id="day1-1"><span>회사 메일과 업무용 구글 계정 생성</span></label></li>
+    <li><label><input type="checkbox" id="day1-2"><span>메신저, 인사 시스템 가입과 프로필 설정</span></label></li>
+    <li><label><input type="checkbox" id="day1-3"><span>업무용 브라우저 북마크 가져오기</span></label></li>
+    <li><label><input type="checkbox" id="day1-4"><span>필요한 시트 권한 받기</span></label></li>
+    <li><label><input type="checkbox" id="day1-5"><span>네이버 광고 계정 멤버 초대 수락</span></label></li>
+    <li><label><input type="checkbox" id="day1-6"><span>메타 비즈니스 포트폴리오 권한 받기</span></label></li>
+    <li><label><input type="checkbox" id="day1-7"><span>구글 광고 권한 초대 받기, 인증 앱 설정</span></label></li>
+    <li><label><input type="checkbox" id="day1-8"><span>틱톡, 재피어, GTM, 스마트로그 접근 확인</span></label></li>
+    <li><label><input type="checkbox" id="day1-9"><span>대행사 단체방과 결제 요청 채널 참여</span></label></li>
+    <li><label><input type="checkbox" id="day1-10"><span>공용 계정 정보 신청(03 챕터), 24시간 안에 로그인 확인</span></label></li>
+  </ul>
+  <p class="note">체크 상태는 이 브라우저에만 저장됩니다.</p>
+</section>
+
+<section class="ch" id="pending">
+  <header class="head">
+  <div class="eyebrow">TO BE FILLED</div>
+  <h1>추후 채울 항목</h1>
+  <p class="lead">아직 정해지지 않았거나 나중에 넣기로 한 항목입니다.</p>
+  </header>
+  <div class="tbl" style="margin-top:22px"><table>
+    <tr><th>챕터</th><th>항목</th><th>상태</th></tr>
+    <tr><td>01</td><td>리드온 팀별 역할과 담당자</td><td><span class="pill p-later">추후 반영</span></td></tr>
+    <tr><td>01</td><td>KS오토플랜과의 대행 계약 조건</td><td><span class="pill p-later">조율 중</span></td></tr>
+    <tr><td>02</td><td>운영 브랜드(랜딩 사이트) 목록과 타깃</td><td><span class="pill p-later">추후 반영</span></td></tr>
+    <tr><td>03</td><td>카카오·당근·네이버 검색광고 계정 구조</td><td><span class="pill p-later">추후 반영</span></td></tr>
+    <tr><td>04</td><td>네이버 검색광고·카카오·구글·당근 세팅 규칙, MD·MDC 값 체계</td><td><span class="pill p-hold">보류</span></td></tr>
+    <tr><td>04</td><td>타 업체 광고의 개인정보처리방침 URL 기준</td><td><span class="pill p-hold">보류</span></td></tr>
+    <tr><td>05</td><td>결제 주체와 결재선, 수수료율, 월 예산 편성, 나머지 매체 정산 흐름</td><td><span class="pill p-hold">보류</span></td></tr>
+    <tr><td>07</td><td>메신저, 인사 시스템, 메일 도메인, 대시보드 권한</td><td><span class="pill p-tbd">미정</span></td></tr>
+    <tr><td>08</td><td>인수인계 담당 지정 방식, 30일 면담 진행자</td><td><span class="pill p-tbd">미정</span></td></tr>
+  </table></div>
+</section>
+
+<div class="pager" id="pager" hidden><a id="prev" href="#start">이전</a><a id="next" href="#leadon">다음</a></div>
+</main>
+</div>
+<script>
+/* 신청 폼 주소: setup 실행 뒤 '설정' 시트에 나온 주소를 따옴표 안에 넣으면 버튼이 켜집니다. */
+var ACCOUNT_FORM_URL='';
+(function(){
+  if(!/^https:\/\/(docs\.google\.com\/forms\/|forms\.gle\/)/.test(ACCOUNT_FORM_URL)) return;
+  var b=document.getElementById('apply-btn');
+  b.href=ACCOUNT_FORM_URL; b.textContent='계정 정보 신청'; b.removeAttribute('aria-disabled');
+})();
+(function(){
+  var order=['start','leadon','client','accounts','setup','billing','data','tools','roadmap','pending'];
+  var names={start:'시작하기',leadon:'01 리드온 소개',client:'02 클라이언트 이해',accounts:'03 광고계정 구조',setup:'04 세팅법',billing:'05 예산과 정산',data:'06 데이터와 보고',tools:'07 툴과 자동화',roadmap:'08 2주 로드맵',pending:'추후 채울 항목'};
+  document.documentElement.classList.add('js');
+  var pager=document.getElementById('pager'),prev=document.getElementById('prev'),next=document.getElementById('next');
+  pager.hidden=false;
+  function show(){
+    var id=(location.hash||'').slice(1); if(order.indexOf(id)<0) id='start';
+    order.forEach(function(k){document.getElementById(k).classList.toggle('on',k===id);});
+    document.querySelectorAll('#nav a').forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+id);});
+    var i=order.indexOf(id),p=order[i-1],n=order[i+1];
+    prev.style.visibility=p?'visible':'hidden'; next.style.visibility=n?'visible':'hidden';
+    if(p){prev.href='#'+p;prev.textContent='← '+names[p];}
+    if(n){next.href='#'+n;next.textContent=names[n]+' →';}
+    window.scrollTo(0,0);
+  }
+  addEventListener('hashchange',show); show();
+  var KEY='leadon-onboarding-checks',saved={};
+  try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch(e){saved={};}
+  function count(key){
+    var boxes=document.querySelectorAll('.check[data-key="'+key+'"] input'),done=0;
+    boxes.forEach(function(b){if(b.checked)done++;});
+    var el=document.querySelector('[data-count="'+key+'"]'); if(el) el.textContent=done+' / '+boxes.length;
+  }
+  document.querySelectorAll('.check').forEach(function(list){
+    var key=list.getAttribute('data-key');
+    list.querySelectorAll('input').forEach(function(b){
+      if(saved[b.id]) b.checked=true;
+      b.addEventListener('change',function(){
+        saved[b.id]=b.checked; try{localStorage.setItem(KEY,JSON.stringify(saved));}catch(e){}
+        count(key);
+      });
+    });
+    count(key);
+  });
+})();
+</script>
+</body>
+</html>
